@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+        overflow: hidden;
+    }
+
+    .card {
+        position: relative;
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(255, 105, 135, 0.3);
+        width: 350px;
+    }
+
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        color: #e63946;
+        font-size: 35px;
+        margin-bottom: 10px;
+        font-weight: 900;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        font-weight: 600;
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255,77,109,0.4);
+    }
+
+    #noBtn {
+        background: #ffd6e0;
+        color: #333;
+        position: absolute;
+    }
+
+    .bottom-msg {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #e63946;
+        text-align: center;
+        font-weight: 500;
+    }
+</style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="card" id="card">
+            <h1>Will you be my valentine? 💖</h1>
+            <p>Choose wisely… 😉</p>
+            <button id="yesBtn">YES! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+        <p class="bottom-msg" id="bottomMsg">Nice try! But clicking won't help you 😈</p>
+
+    </div>
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+let bottomMsg = document.getElementById("bottomMsg");
+let card = document.getElementById("card");
+
+let messages = [
+    "Nice try! But clicking won't help you 😈",
+    "You're persistent, I’ll give you that! 😏",
+    "Still no? You sure about that? 😂",
+    "Getting warmer…",
+    "The answer is YES! 💘"
+];
+
+let yesTexts = [
+    "YES! 💕",
+    "YES! (Getting warmer…)",
+    "YES! (You know you want to 😜)",
+    "YES! (Almost there 😏)",
+    "YES! 💍"
+];
+
+let clickCount = 0;
+
+function moveNoButton() {
+    let cardRect = card.getBoundingClientRect();
+    let maxX = cardRect.width - noBtn.offsetWidth;
+    let maxY = cardRect.height - noBtn.offsetHeight;
+
+    let randX = Math.random() * maxX;
+    let randY = Math.random() * maxY;
+
+    noBtn.style.left = randX + "px";
+    noBtn.style.top = randY + "px";
+}
+
+noBtn.addEventListener("click", () => {
+    clickCount++;
+
+    moveNoButton();
+
+    let i = Math.min(clickCount, messages.length - 1);
+    bottomMsg.textContent = messages[i];
+    yesBtn.textContent = yesTexts[i];
+
+    yesBtn.style.transform = `scale(${1 + clickCount * 0.1})`;
+
+    // 💥 After 5 clicks, remove NO button
+    if (clickCount >= 5) {
+        noBtn.style.display = "none";
+        bottomMsg.textContent = "See 😌 You were always meant to press YES 💖";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    window.location.href = "love.html";
+});
+
+moveNoButton();
+</script>
+
+</body>
+</html>

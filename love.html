@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffccd5, #ffe5ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Bloom animation */
+.container {
+    animation: bloom 2s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 2;
+}
+
+img {
+    width: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(255,105,180,0.7);
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #e63946;
+    font-size: 30px;
+    margin: 10px 0;
+}
+h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #e63946;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+p {
+    color: #d00000;
+    font-size: 18px;
+}
+
+/* Falling items */
+.heart, .flower {
+    position: absolute;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes bloom {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>I Knew It</h2>
+    <img src="images/couple.png" alt="Her Photo">
+    <h1>Congratulations! 💖</h1>
+    <h2>You are officially my Valentine</h2>
+    <p>(I mean, we both knew you'd say yes eventually &#x1F602;)</p>
+</div>
+
+<script>
+function createFallingItem(symbol, className) {
+    const item = document.createElement("div");
+    item.classList.add(className);
+    item.innerHTML = symbol;
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    item.style.fontSize = (Math.random() * 15 + 18) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 7000);
+}
+
+// Create hearts ❤️
+setInterval(() => {
+    createFallingItem("💖", "heart");
+}, 250);
+
+// Create flowers 🌸🌹
+setInterval(() => {
+    const flowers = ["🌸","🌹","🌺","💐"];
+    const randomFlower = flowers[Math.floor(Math.random() * flowers.length)];
+    createFallingItem(randomFlower, "flower");
+}, 600);
+</script>
+
+</body>
+</html>
